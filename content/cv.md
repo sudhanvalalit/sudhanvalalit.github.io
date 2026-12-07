@@ -142,7 +142,7 @@ Constantinou, Constantinos, Lalit, Sudhanva, Prakash, Madappa
 **Citations:** 8
 
 
-*Last updated from InspireHEP: November 30, 2026*
+*Last updated from InspireHEP: December 07, 2026*
 ## Teaching Experience
 
 ### Courses Taught
