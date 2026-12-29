@@ -15,3 +15,9 @@ _Eur.Phys.J.A_ 62 (2026), 22
 - [arXiv:2506.20434](https://arxiv.org/abs/2506.20434)
 - [GitHub Repository (nucleardatapy)](https://github.com/jeromemargueron/nucleardatapy)
 - **Citations:** 9
+
+Nuclear data, theoretical predictions and astrophysical observations are scattered across many sources and formats. The Python toolkit nucleardatapy brings them together in one format, covering uniform matter, finite nuclei, hypernuclei and neutron star observations. We use it to compare existing predictions and to estimate the pressure of dense matter from nuclear physics alone, which is compatible with the gravitational-wave result.
+
+<img src="../img/papers/nucleardatapy-chart.png" alt="Nuclear chart generated with the toolkit, showing measured nuclei by lifetime and predicted drip lines (magenta)" class="img-fluid rounded" style="max-height: 340px;">
+
+*Nuclear chart generated with the toolkit, showing measured nuclei by lifetime and predicted drip lines (magenta). Figure from the paper.*

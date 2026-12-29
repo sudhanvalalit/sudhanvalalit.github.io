@@ -1,19 +1,19 @@
 /**
  * Mathematics Topics Loader
  *
- * This script dynamically loads research topics from markdown files and displays them
+ * This script dynamically loads teaching topics from markdown files and displays them
  * in a structured format with expandable sections for papers and work.
  *
  * To add a new topic:
  * 1. Create a new markdown file in work/markdown/ (e.g., new-topic.md)
  * 2. Add the topic configuration to the TOPICS array below
- * 3. Follow the markdown structure: # Title, ![image](path), Description, ## Key Publications, etc.
+ * 3. Follow the markdown structure: # Title, ![image](path), Description, ## Courses & Materials, etc.
  */
 
 document.addEventListener('DOMContentLoaded', function () {
     const topicsContainer = document.getElementById('research-topics-container');
 
-    // Configuration for research topics
+    // Configuration for teaching topics
     // To add a new topic, simply add a new object to this array
     const TOPICS = [{
         id: 'mathematics-placeholder',
@@ -56,8 +56,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 continue;
             }
 
-            // Key Publications section
-            if (line.startsWith('## Key Publications')) {
+            // Courses & Materials section
+            if (line.startsWith('## Courses & Materials')) {
                 currentSection = 'publications';
                 continue;
             }
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (content.publications && content.publications.length > 0) {
             html += `
                 <div class="topic-publications">
-                    <h4 class="mb-3" style="color: ${color};">Key Publications</h4>
+                    <h4 class="mb-3" style="color: ${color};">Courses & Materials</h4>
             `;
 
             content.publications.forEach(paper => {
@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded', function () {
             console.error('Error loading topics:', error);
             topicsContainer.innerHTML = `
                 <div class="alert alert-danger" role="alert">
-                    <strong>Error!</strong> Failed to load research topics. Please try refreshing the page.
+                    <strong>Error!</strong> Failed to load teaching topics. Please try refreshing the page.
                 </div>
             `;
         }

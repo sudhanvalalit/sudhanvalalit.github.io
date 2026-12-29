@@ -1,40 +1,27 @@
-# Public Lectures & Science Communication
+<div class="talk">
+<a href="talks/nuclei-to-neutron-stars.html" target="_blank" rel="noopener"><img src="../img/topics/nuclei-to-neutron-stars-talk.jpg" alt="Open the interactive talk Nuclei to Neutron Stars"></a>
+<div>
 
-## Overview
+###### Public lecture
 
-Public talks on nuclear physics, neutron stars and computational science.
+## Nuclei to Neutron Stars
 
-## Featured Talks
+**Abrams Planetarium, Michigan State University**
+November 2026
 
-### "Nuclei to Neutron Stars"
+Dead stars, magic nuclei and the potion inside: how the smallest physics shapes the biggest stars.
 
-- **Venue**: Abrams Planetarium, Michigan State University
-- **Date**: November 2026
-- **Audience**: General public
+<a href="talks/nuclei-to-neutron-stars.html" target="_blank" rel="noopener" class="btn btn-primary">Open the interactive talk</a>
 
-### "From Supernovae to Elements: The Cosmic Factory"
+<small>Best on a computer. Press → to move forward, ← to go back, and F for full screen.</small>
 
-- **Venue**: University Open Day
-- **Date**: February 2024
-- **Audience**: High school students and families
-- **Topics Covered**: Stellar nucleosynthesis, element formation, cosmic evolution
+</div>
+</div>
 
-### "Computational Physics: Simulating the Universe"
+<div class="talk-cards">
+<div class="talk-card">
 
-- **Venue**: Regional Science Festival
-- **Date**: January 2024
-- **Audience**: Mixed ages, science enthusiasts
-- **Topics Covered**: Computer simulations, nuclear physics calculations, big data in astronomy
-
-## Upcoming Events
-
-### Science Week 2025
-
-Planning presentations on nuclear astrophysics and computational modeling for schools and public venues.
-
-## Speaking Topics
-
-I regularly speak on:
+### Speaking topics
 
 - Nuclear astrophysics and neutron stars
 - Computational methods in physics
@@ -42,18 +29,22 @@ I regularly speak on:
 - The intersection of physics and data science
 - Open science and reproducible research
 
-## Media Appearances
+</div>
+<div class="talk-card">
+
+### Media and outreach
 
 - Podcast interviews on science communication
-- Science festival panel discussions
 - University outreach programs
 
-## Contact for Speaking Engagements
+</div>
+<div class="talk-card">
 
-If you're interested in organizing a public lecture or science communication event, please feel free to reach out. I'm available for:
+### Invite me to speak
 
-- Public lectures and science cafes
-- School visits and student presentations
-- Science festival talks
-- Media interviews and podcast appearances
-- Workshop facilitation
+I'm happy to give public lectures and science cafe talks, visit schools, join podcasts and interviews, or run workshops.
+
+<a href="mailto:lalit@frib.msu.edu" class="btn btn-primary">Email me</a>
+
+</div>
+</div>

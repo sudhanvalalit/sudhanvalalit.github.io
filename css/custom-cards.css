@@ -99,3 +99,8 @@
     padding-bottom: 20px;
     /* Space before the next section */
 }
+
+/* Outreach pages: the footer has no dark background */
+body > footer .copyright {
+    color: #666;
+}

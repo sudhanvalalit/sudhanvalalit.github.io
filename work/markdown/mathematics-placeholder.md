@@ -2,4 +2,18 @@
 
 ![Mathematics](../img/overlay-bg.jpg)
 
-This page is being built out. Check back soon for content on the mathematical methods and formalism behind my research.
+I have tutored mathematics and statistics one-to-one, and assisted with graduate mathematical methods.
+
+## Courses & Materials
+
+### Mathematical Methods (PHYS 5041), Ohio University
+
+- **Fall 2014:** Teaching assistant, graduate course
+
+### Online Tutoring
+
+- **2019 - 2022:** One-to-one tutoring in mathematics and statistics, Varsity Tutors
+
+### Teaching Qualification
+
+- CSIR-UGC National Eligibility Test for lectureship in Mathematics, India (2009)

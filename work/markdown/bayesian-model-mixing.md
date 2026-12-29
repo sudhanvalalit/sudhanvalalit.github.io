@@ -15,6 +15,12 @@ _Phys.Rev.Res._ 8 (2026), 043130
 - [arXiv:2607.14039](https://arxiv.org/abs/2607.14039)
 - **Citations:** 0
 
+Individual nuclear models agree where data exist but diverge where they do not. We combine an ensemble of density functional models with Bayesian model combination, letting the uncertainty vary across the nuclear chart rather than stay constant. Tests on experimental and synthetic data show better-calibrated predictions.
+
+<img src="../img/papers/heteroscedastic-model-spread.png" alt="One-neutron separation energies of tin isotopes from six models" class="img-fluid rounded" style="max-height: 340px;">
+
+*One-neutron separation energies of tin isotopes from six models. Their spread grows beyond the measured region (black), which is why the error should grow too. Figure from the paper.*
+
 ### pybmc: Bayesian Model Combination
 
 - A lightweight Python package for combining predictions from multiple models using Bayesian model averaging and mixing techniques.

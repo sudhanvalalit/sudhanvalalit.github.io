@@ -1263,3 +1263,76 @@ footer .credits a {
     bottom: 15px;
   }
 }
+
+/*--/ Topic navigation (js/site-nav.js) /--*/
+
+.tab-menu {
+  display: none;
+}
+
+body.dark-mode a.btn-primary {
+  color: #fff !important;
+}
+
+/* Blog posts have no hero image behind the bar, so give it a solid background */
+body:has(.blog-post-section) .navbar-b.navbar-trans {
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+body:has(.blog-post-section) .navbar-b.navbar-trans .nav-link,
+body:has(.blog-post-section) .navbar-b.navbar-trans .navbar-brand {
+  color: #0b6cb3;
+}
+
+body:has(.blog-post-section) .navbar-b.navbar-trans .nav-link:before,
+body:has(.blog-post-section) .navbar-b.navbar-trans .navbar-toggler span {
+  background-color: #0b6cb3;
+}
+
+@media (min-width: 768px) {
+  .has-tab-menu > .nav-link:after {
+    content: '\25BE';
+    margin-left: 4px;
+  }
+
+  .has-tab-menu:hover .tab-menu,
+  .has-tab-menu:focus-within .tab-menu {
+    display: block;
+  }
+
+  .tab-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 210px;
+    padding: 8px 0;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+
+  .tab-menu-link {
+    display: block;
+    padding: 9px 18px;
+    color: #333;
+    white-space: nowrap;
+  }
+
+  .tab-menu-link:hover,
+  .tab-menu-link:focus,
+  .tab-menu-link[aria-current] {
+    background-color: #eaf5fd;
+    color: #0b6cb3;
+  }
+
+  body.dark-mode .tab-menu {
+    background-color: #2a2a2a;
+  }
+
+  body.dark-mode .tab-menu-link:hover,
+  body.dark-mode .tab-menu-link:focus,
+  body.dark-mode .tab-menu-link[aria-current] {
+    background-color: #3a3a3a;
+  }
+}

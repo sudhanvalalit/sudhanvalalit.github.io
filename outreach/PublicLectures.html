@@ -6,7 +6,7 @@
         <title>Public Lectures & Science Communication - Sudhanva Lalit</title>
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <meta
-            content="Sudhanva Lalit's public lectures and science communication activities, including talks on nuclear astrophysics and computational physics."
+            content="Sudhanva Lalit's public lectures and science communication activities, including the talk Nuclei to Neutron Stars at Abrams Planetarium."
             name="description">
         <meta
             content="public lectures, science communication, nuclear astrophysics, outreach, public talks, physics education"
@@ -24,6 +24,80 @@
 
         <link href="../css/style-sky-blue.css" rel="stylesheet">
         <link href="../css/custom-cards.css" rel="stylesheet">
+
+        <style>
+            .talk,
+            .talk-card {
+                background: var(--card-bg);
+                border-radius: 10px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            .talk {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+                align-items: center;
+                overflow: hidden;
+            }
+
+            .talk img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: left;
+            }
+
+            .talk > a {
+                height: 100%;
+            }
+
+            .talk > div {
+                padding: 36px;
+            }
+
+            .talk h2 {
+                font-size: 2.2rem;
+                font-weight: 600;
+                margin: 8px 0 14px;
+            }
+
+            .talk h6 {
+                color: #0b6cb3;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            body.dark-mode .talk h6 {
+                color: #4db8ff;
+            }
+
+            .talk-cards {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+                gap: 24px;
+                margin: 32px 0 48px;
+            }
+
+            .talk-card {
+                padding: 28px;
+                border-top: 4px solid #0078ff;
+            }
+
+            .talk-card h3 {
+                font-size: 1.35rem;
+                margin-bottom: 14px;
+            }
+
+            .talk-card ul {
+                padding-left: 20px;
+                margin-bottom: 0;
+            }
+
+            .talk-card li {
+                margin-bottom: 6px;
+            }
+        </style>
 
         <!-- Dark Mode Styles -->
         <style>
@@ -159,7 +233,7 @@
             <div class="intro-content display-table">
                 <div class="table-cell">
                     <div class="container">
-                        <h2 class="intro-title mb-4">Public Lectures & Science Communication</h2>
+                        <h2 class="intro-title mb-4">Public Lectures</h2>
                         <ol class="breadcrumb d-flex justify-content-center">
                             <li class="breadcrumb-item">
                                 <a href="../index.html">Home</a>
@@ -174,40 +248,9 @@
             </div>
         </div>
 
-        <section class="blog-wrapper sect-pt4" id="blog">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="post-box">
-                            <div class="post-meta">
-                                <h1 class="article-title">Science Communication & Public Talks</h1>
-                                <p class="lead">
-                                    Bridging the gap between cutting-edge nuclear physics research and public
-                                    understanding
-                                    through engaging lectures and presentations.
-                                </p>
-                            </div>
-                            <div class="article-content">
-                                <div id="public-lectures-content">
-                                    <p>Loading content...</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="widget-sidebar sidebar-search">
-                            <h5 class="sidebar-title">Quick Navigation</h5>
-                            <div class="sidebar-content">
-                                <ul class="list-sidebar">
-                                    <li><a href="../index.html#outreach">← Back to Outreach</a></li>
-                                    <li><a href="Mentorship.html">Student Mentorship</a></li>
-                                    <li><a href="ScienceWriting.html">Science Writing</a></li>
-                                    <li><a href="OpenSource.html">Open Source Projects</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <section class="sect-pt4">
+            <div class="container" id="public-lectures-content">
+                <p>Loading content...</p>
             </div>
         </section>
 
@@ -279,23 +322,8 @@
                 })
                 .catch(error => {
                     console.error('Error loading markdown:', error);
-                    document.getElementById('public-lectures-content').innerHTML = `
-                    <h2>Public Lectures & Presentations</h2>
-                    <p>Add your public lecture details here. Create a file at <code>outreach/markdown/public-lectures.md</code> to automatically load content.</p>
-                    
-                    <h3>Featured Talks</h3>
-                    <ul>
-                        <li><strong>"Neutron Stars: Cosmic Laboratories"</strong> - Public Science Lecture Series</li>
-                        <li><strong>"The Physics of Supernovae"</strong> - University Open Day</li>
-                        <li><strong>"Computational Methods in Nuclear Physics"</strong> - Regional Science Festival</li>
-                    </ul>
-
-                    <h3>Upcoming Events</h3>
-                    <p>Check back for information about upcoming public lectures and science communication events.</p>
-
-                    <h3>Contact for Speaking Engagements</h3>
-                    <p>Interested in organizing a public lecture? Feel free to reach out for speaking opportunities at conferences, schools, or community events.</p>
-                `;
+                    document.getElementById('public-lectures-content').innerHTML =
+                        '<p>The content could not be loaded. Please try refreshing the page.</p>';
                 });
         </script>
 
