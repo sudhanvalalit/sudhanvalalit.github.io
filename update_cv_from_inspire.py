@@ -45,19 +45,18 @@ def fetch_inspire_data():
     
     return author_data, lit_data
 
-def extract_citation_summary(author_data):
-    """Extract citation metrics from author data."""
-    metadata = author_data.get('metadata', {})
-    
-    # Get citation summary
-    citation_summary = metadata.get('citation_summary', {})
-    
+def is_thesis(record):
+    return 'thesis' in record['metadata'].get('document_type', [])
+
+def extract_citation_summary(lit_data):
+    """Compute citation metrics from the papers (the author API no longer provides them)."""
+    papers = [r['metadata'] for r in lit_data['hits']['hits'] if not is_thesis(r)]
+    cites = sorted((m.get('citation_count', 0) for m in papers), reverse=True)
     return {
-        'papers': citation_summary.get('paper_count', 0),
-        'citeable': citation_summary.get('citeable_paper_count', 0),
-        'published': citation_summary.get('published_paper_count', 0),
-        'citations': citation_summary.get('citation_count', 0),
-        'h_index': citation_summary.get('h_index', 0),
+        'papers': len(papers),
+        'published': sum(bool(m.get('refereed')) for m in papers),
+        'citations': sum(cites),
+        'h_index': sum(c >= rank for rank, c in enumerate(cites, 1)),
     }
 
 def format_authors(authors, max_authors=5):
@@ -164,6 +163,8 @@ def categorize_publications(lit_data):
     published = []
     
     for record in records:
+        if is_thesis(record):  # listed under Education
+            continue
         metadata = record.get('metadata', {})
         
         # Check if it's published in a journal
@@ -188,21 +189,14 @@ def generate_cv_publications_section(citation_summary, preprints, published):
     
     # Add citation metrics
     section += "### Citation Metrics (from InspireHEP)\n"
-    section += f"- **Total Papers:** {citation_summary['papers']}"
-    if citation_summary['citeable'] > 0:
-        section += f" ({citation_summary['citeable']} citeable"
-    if citation_summary['published'] > 0:
-        section += f", {citation_summary['published']} published)"
-    else:
-        section += ")"
-    section += "\n"
+    section += f"- **Total Papers:** {citation_summary['papers']} ({citation_summary['published']} peer-reviewed)\n"
     section += f"- **Total Citations:** {citation_summary['citations']}\n"
     section += f"- **h-index:** {citation_summary['h_index']}\n"
     section += "\n"
     
     # Add preprints
     if preprints:
-        section += "### Recent Preprints\n\n"
+        section += "### Preprints and Book Chapters\n\n"
         for i, (entry, year) in enumerate(preprints[:10], 1):  # Limit to 10 most recent
             section += f"{i}. {entry}\n"
     
@@ -422,7 +416,10 @@ def main():
         return 1
     
     # Extract metrics
-    citation_summary = extract_citation_summary(author_data)
+    citation_summary = extract_citation_summary(lit_data)
+    if not citation_summary['papers']:
+        print("Error: InspireHEP returned no papers; leaving files unchanged")
+        return 1
     print(f"✓ Found {citation_summary['papers']} papers")
     print(f"✓ Total citations: {citation_summary['citations']}")
     print(f"✓ h-index: {citation_summary['h_index']}")

@@ -1,6 +1,6 @@
 # Superburst and X-Ray Bursts
 
-![X-Ray Burst](../img/computation.png)
+![Neutron star accreting from a donor star, with repeated X-ray bursts](../img/topics/xray-bursts.png)
 
 X-ray bursts and superbursts are thermonuclear explosions on the surfaces of accreting neutron stars. These phenomena provide unique laboratories for testing nuclear physics under extreme conditions.
 
@@ -10,7 +10,6 @@ X-ray bursts and superbursts are thermonuclear explosions on the surfaces of acc
 
 - **Status**: In Progress
 - **Description**: Investigating the conditions for carbon ignition in the deep crust leading to superbursts
-- **DOI**: [Add DOI link]
 - **Key Results**: Temperature and density thresholds for carbon flash
 
 ### Nuclear Reactions in X-Ray Burst Ashes

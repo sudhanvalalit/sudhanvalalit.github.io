@@ -160,14 +160,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Process details (convert markdown to HTML)
                 paper.details.forEach(detail => {
-                    if (detail.startsWith('- ')) {
-                        // It's a bullet point
-                        const content = detail.substring(2);
-                        // Convert markdown links to HTML
-                        const htmlContent = content.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
-                        html += `<p class="mb-1">${htmlContent}</p>`;
-                    }
-                    // Skip non-bullet lines (authors, journal info, etc.)
+                    // Bullets, authors and journal lines alike; convert inline markdown to HTML
+                    const htmlContent = detail.replace(/^- /, '')
+                        .replace(/\[([^\]]+)\]\(([^\)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+                        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+                        .replace(/(^|\s)_([^_]+)_(?=\s|$)/g, '$1<em>$2</em>');
+                    html += `<p class="mb-1">${htmlContent}</p>`;
                 });
 
                 html += `

@@ -2,16 +2,15 @@
 
 ## Overview
 
-This is a placeholder file for public lectures content. You can replace this content with your actual public lecture details, speaking engagements, and science communication activities.
+Public talks on nuclear physics, neutron stars and computational science.
 
 ## Featured Talks
 
-### "Neutron Stars: The Ultimate Physics Laboratories"
+### "Nuclei to Neutron Stars"
 
-- **Venue**: Science Museum Public Lecture Series
-- **Date**: March 2024
-- **Audience**: General public (200+ attendees)
-- **Topics Covered**: Dense matter physics, gravitational waves, neutron star structure
+- **Venue**: Abrams Planetarium, Michigan State University
+- **Date**: November 2026
+- **Audience**: General public
 
 ### "From Supernovae to Elements: The Cosmic Factory"
 

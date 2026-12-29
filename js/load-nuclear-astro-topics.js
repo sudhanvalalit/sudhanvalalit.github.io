@@ -96,8 +96,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         title: currentNode.textContent,
                         content: ''
                     };
-                } else if (currentPub && currentNode.tagName === 'UL') {
-                    currentPub.content = currentNode.outerHTML;
+                } else if (currentPub && currentNode.outerHTML) {
+                    currentPub.content += currentNode.outerHTML;
                 }
                 currentNode = currentNode.nextSibling;
             }

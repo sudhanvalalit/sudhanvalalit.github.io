@@ -1,6 +1,6 @@
 # Natural Language Processing
 
-![Natural Language Processing](../img/ML/gearbox.jpeg)
+![Voice command turned into words and ranked recipe matches](../img/topics/natural-language-processing.png)
 
 Exploring practical applications of natural language processing through interactive, voice-driven tools.
 

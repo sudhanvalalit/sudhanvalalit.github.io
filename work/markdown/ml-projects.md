@@ -1,6 +1,6 @@
 # Machine Learning
 
-![Machine Learning Projects](../img/ML/gearbox.jpeg)
+![Iris species separated by a classifier using petal length and width](../img/topics/machine-learning.png)
 
 Applied machine learning projects spanning web scraping, data engineering, and classic classification tasks, mostly built with pandas, scikit-learn, and TensorFlow.
 
