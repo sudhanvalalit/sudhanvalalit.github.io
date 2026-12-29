@@ -1,6 +1,6 @@
 # Physics
 
-![Physics](../img/overlay-bg.jpg)
+![Energy levels and wave functions of the quantum harmonic oscillator](../img/topics/physics.png)
 
 I have taught physics from introductory laboratories to graduate courses, and tutored about 300 students one-to-one in physics, mathematics, statistics and programming.
 

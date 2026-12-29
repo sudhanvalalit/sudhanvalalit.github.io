@@ -174,37 +174,15 @@
             </div>
         </div>
 
-        <section class="blog-wrapper sect-pt4" id="blog">
+        <section class="sect-pt4 route">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="post-box">
-                            <div class="post-meta">
-                                <h1 class="article-title">Open Source Software & Collaborative Tools</h1>
-                                <p class="lead">
-                                    Building and contributing to open source computational infrastructure
-                                    for the nuclear physics and astrophysics communities.
-                                </p>
-                            </div>
-                            <div class="article-content">
-                                <div id="opensource-content">
-                                    <p>Loading content...</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="box-shadow-full">
+                    <div class="title-box-2 text-center">
+                        <h5 class="title-left">Outreach</h5>
+                        <p class="subtitle-a">Building and contributing to open source computational infrastructure for the nuclear physics and astrophysics communities</p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="widget-sidebar sidebar-search">
-                            <h5 class="sidebar-title">Quick Navigation</h5>
-                            <div class="sidebar-content">
-                                <ul class="list-sidebar">
-                                    <li><a href="../index.html#outreach">← Back to Outreach</a></li>
-                                    <li><a href="PublicLectures.html">Public Lectures</a></li>
-                                    <li><a href="Mentorship.html">Student Mentorship</a></li>
-                                    <li><a href="ScienceWriting.html">Science Writing</a></li>
-                                </ul>
-                            </div>
-                        </div>
+                    <div id="research-topics-container">
+                        <p class="text-center text-muted py-5">Loading...</p>
                     </div>
                 </div>
             </div>
@@ -235,7 +213,8 @@
         <script src="../contactform/contactform.js"></script>
         <script src="../js/main.js"></script>
 
-        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="../lib/marked/marked.min.js"></script>
+        <script src="../js/load-topics.js"></script>
 
         <!-- Dark Mode Script -->
         <script>
@@ -259,64 +238,18 @@
                     localStorage.setItem('theme', 'light');
                 }
             });
-
-            // Load and render markdown content
-            fetch('markdown/opensource.md')
-                .then(response => response.text())
-                .then(markdown => {
-                    // Configure marked options
-                    marked.setOptions({
-                        breaks: true,
-                        gfm: true,
-                        headerIds: true,
-                        mangle: false
-                    });
-
-                    // Render markdown to HTML
-                    const htmlContent = marked.parse(markdown);
-                    document.getElementById('opensource-content').innerHTML = htmlContent;
-                })
-                .catch(error => {
-                    console.error('Error loading markdown:', error);
-                    document.getElementById('opensource-content').innerHTML = `
-                    <h2>Open Source Contributions</h2>
-                    <p>Committed to open science and collaborative research. Create a file at <code>outreach/markdown/opensource.md</code> to automatically load content.</p>
-                    
-                    <h3>Featured Projects</h3>
-                    <ul>
-                        <li><strong>Nuclear Physics Emulators</strong> - Fast approximation tools for nuclear calculations
-                            <br><em>Python package for Bayesian emulation in nuclear theory</em></li>
-                        <li><strong>Astrophysics Simulation Toolkit</strong> - Computational tools for stellar modeling
-                            <br><em>FORTRAN/Python hybrid for neutron star calculations</em></li>
-                        <li><strong>Data Analysis Framework</strong> - Statistical analysis tools for experimental physics
-                            <br><em>R/Python packages for uncertainty quantification</em></li>
-                    </ul>
-
-                    <h3>Community Contributions</h3>
-                    <ul>
-                        <li><strong>Code Reviews</strong> - Regular contributions to peer review processes</li>
-                        <li><strong>Documentation</strong> - Writing tutorials and user guides for scientific software</li>
-                        <li><strong>Bug Fixes</strong> - Maintaining and improving existing codebases</li>
-                        <li><strong>Feature Development</strong> - Adding new capabilities to community tools</li>
-                    </ul>
-
-                    <h3>Educational Resources</h3>
-                    <ul>
-                        <li><strong>Jupyter Notebooks</strong> - Interactive tutorials for computational physics</li>
-                        <li><strong>Code Examples</strong> - Well-documented examples for common physics problems</li>
-                        <li><strong>Best Practices Guides</strong> - Software development guidelines for scientists</li>
-                    </ul>
-
-                    <h3>Open Science Philosophy</h3>
-                    <p>Open source software is essential for reproducible science. By sharing tools and methods, we accelerate discovery and enable broader collaboration across the global physics community.</p>
-
-                    <h3>Get Involved</h3>
-                    <p>Interested in contributing to open source physics software? Reach out to discuss collaboration opportunities or check out the project repositories on GitHub.</p>
-                `;
-                });
         </script>
 
-    <script src="../js/site-nav.js"></script>
+    <script>
+            loadTopics([{
+                id: 'open-source',
+                title: 'Open Source Software & Collaborative Tools',
+                icon: 'ion-code-working',
+                markdownFile: 'markdown/opensource.md',
+                color: '#0078ff'
+            }]);
+        </script>
+        <script src="../js/site-nav.js"></script>
     </body>
 
 </html>

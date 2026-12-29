@@ -297,7 +297,9 @@ def toolkits():
 
 
 def bayesian_model_mixing():
-    """Mix small- and large-g expansions of F(g) = int exp(-x^2/2 - g^2 x^4) dx."""
+    """Mix small- and large-g expansions of F(g) = int exp(-x^2/2 - g^2 x^4) dx.
+
+    Example from Semposki, Furnstahl & Phillips, Phys. Rev. C 106, 044002 (2022), arXiv:2206.04116."""
     from scipy.integrate import quad
     from scipy.special import factorial2, gamma
     g = np.linspace(0.02, 1, 250)
@@ -365,8 +367,102 @@ def machine_learning():
     return fig
 
 
+def physics():
+    """Quantum harmonic oscillator: levels and wave functions (hbar = m = omega = 1)."""
+    from numpy.polynomial.hermite import hermval
+    x = np.linspace(-4.6, 4.6, 600)
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(x, x**2 / 2, color=MUTED)
+    for n, c in enumerate((BLUE, ORANGE, AQUA, "#84b9f3")):
+        psi = hermval(x, [0] * n + [1]) * np.exp(-x**2 / 2) / np.sqrt(2.0**n * factorial(n) * np.sqrt(np.pi))
+        assert abs(np.sum(psi**2) * (x[1] - x[0]) - 1) < 1e-3
+        ax.axhline(n + 0.5, color=GRID, lw=1.2, zorder=0)
+        ax.fill_between(x, n + 0.5, n + 0.5 + 0.6 * psi, color=c, alpha=0.3, lw=0)
+        ax.plot(x, n + 0.5 + 0.6 * psi, color=c)
+        ax.text(4.5, n + 0.56, f"$n = {n}$", color=INK, ha="right", va="bottom")
+    ax.set(xlim=(-4.6, 4.6), ylim=(0, 4.4), xlabel="Position", ylabel=r"Energy ($\hbar\omega$)", yticks=[0.5, 1.5, 2.5, 3.5])
+    fig.subplots_adjust(left=0.12, right=0.97, bottom=0.16, top=0.96)
+    return fig
+
+
+def mathematics():
+    """Partial Fourier sums of a square wave."""
+    x = np.linspace(-np.pi, np.pi, 1500)
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(x, np.sign(x), color=MUTED, ls="--", lw=2, label="Square wave")
+    for terms, c in ((1, BLUE), (3, AQUA), (15, ORANGE)):
+        ax.plot(x, sum(4 / np.pi * np.sin((2 * k + 1) * x) / (2 * k + 1) for k in range(terms)), color=c,
+                label=f"{terms} term{'s' if terms > 1 else ''}")
+    ax.set(xlim=(-np.pi, np.pi), ylim=(-1.5, 1.5), xlabel="$x$", ylabel="Fourier series",
+           xticks=[-np.pi, 0, np.pi], xticklabels=[r"$-\pi$", "0", r"$\pi$"], yticks=[-1, 0, 1])
+    ax.legend(fontsize=15, loc="upper left")
+    fig.subplots_adjust(left=0.12, right=0.96, bottom=0.16, top=0.96)
+    return fig
+
+
+def python():
+    """Monte Carlo estimate of pi."""
+    p = np.random.default_rng(1).random((2000, 2))
+    inside = (p**2).sum(1) < 1
+    fig, ax = canvas()
+    for sel, c in ((inside, BLUE), (~inside, ORANGE)):
+        ax.scatter(0.8 + 8.4 * p[sel, 0], 0.8 + 8.4 * p[sel, 1], s=9, color=c, lw=0)
+    a = np.linspace(0, np.pi / 2, 200)
+    ax.plot(0.8 + 8.4 * np.cos(a), 0.8 + 8.4 * np.sin(a), color=INK)
+    ax.text(12.6, 7.3, "Monte Carlo", ha="center", fontsize=21, weight="bold")
+    ax.text(12.6, 5.6, f"{inside.sum()} of {len(p)}\npoints inside", ha="center", va="center", fontsize=16, color="#c8c8c8")
+    ax.text(12.6, 3.4, rf"$\pi \approx {4 * inside.mean():.3f}$", ha="center", va="center", fontsize=26)
+    return fig
+
+
+def cpp():
+    """Searching a binary search tree."""
+    fig, ax = canvas()
+    pos = {50: (8, 7.6), 25: (4.4, 5.2), 75: (11.6, 5.2), 12: (2.4, 2.8), 37: (6.4, 2.8), 62: (9.6, 2.8), 87: (13.6, 2.8)}
+    path = [50, 75, 62]
+    for a, b in ((50, 25), (50, 75), (25, 12), (25, 37), (75, 62), (75, 87)):
+        hit = a in path and b in path
+        ax.plot(*zip(pos[a], pos[b]), color=ORANGE if hit else MUTED, lw=4 if hit else 2, zorder=1)
+    for k, (x, y) in pos.items():
+        ax.add_patch(Circle((x, y), 0.85, fc="#4a2412" if k in path else "#242424", ec=ORANGE if k in path else BLUE, lw=2.5, zorder=2))
+        ax.text(x, y - 0.03, k, ha="center", va="center", fontsize=20, zorder=3)
+    ax.text(8, 0.9, "find(62): 3 steps instead of 7", ha="center", va="center", fontsize=18, color="#c8c8c8")
+    return fig
+
+
+def mentorship():
+    """Path of a research project."""
+    fig, ax = canvas()
+    steps = ("Question", "Model", "Code", "Paper")
+    for i, (t, c) in enumerate(zip(steps, (BLUE, AQUA, "#84b9f3", ORANGE))):
+        x, y = 0.6 + 3.7 * i, 1.4 + 1.8 * i
+        ax.add_patch(FancyBboxPatch((x, y), 3.6, 1.6, boxstyle="round,pad=0,rounding_size=0.3", fc="#242424", ec=c, lw=2.5))
+        ax.text(x + 1.8, y + 0.78, t, ha="center", va="center", fontsize=20, weight="bold")
+        if i < 3:
+            arrow(ax, (x + 1.8, y + 1.75), (x + 3.55, y + 2.6), connectionstyle="arc3,rad=-0.35")
+    return fig
+
+
+def science_writing():
+    """Fermi estimate from the blog post: piano tuners in Chicago."""
+    people, home, share, tunings = 3_000_000, 2.5, 20, 1000
+    rows = ((f"{people:,} people", BLUE), (f"{people / home:,.0f} households", BLUE),
+            (f"{people / home / share:,.0f} pianos", AQUA), (f"about {people / home / share / tunings:.0f} piano tuners", ORANGE))
+    notes = ("2.5 people per household", "1 in 20 has a piano", "1,000 tunings per tuner a year")
+    fig, ax = canvas()
+    for i, (t, c) in enumerate(rows):
+        y = 8.1 - 2.45 * i
+        ax.add_patch(FancyBboxPatch((3.4, y), 9.2, 1.35, boxstyle="round,pad=0,rounding_size=0.3", fc="#242424", ec=c, lw=2.5))
+        ax.text(8, y + 0.65, t, ha="center", va="center", fontsize=20, weight="bold")
+        if i < 3:
+            arrow(ax, (4.6, y - 0.08), (4.6, y - 1.02))
+            ax.text(5.2, y - 0.55, notes[i], va="center", fontsize=14, color="#c8c8c8")
+    return fig
+
+
 IMAGES = [dense_matter_eos, neutron_star_cooling, neutrino_processes, xray_bursts, density_functional_theory,
-          bayesian_methods, emulators, toolkits, bayesian_model_mixing, natural_language_processing, machine_learning]
+          bayesian_methods, emulators, toolkits, bayesian_model_mixing, natural_language_processing, machine_learning,
+          physics, mathematics, python, cpp, mentorship, science_writing]
 
 if __name__ == "__main__":
     for f in IMAGES:

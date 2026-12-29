@@ -174,37 +174,15 @@
             </div>
         </div>
 
-        <section class="blog-wrapper sect-pt4" id="blog">
+        <section class="sect-pt4 route">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="post-box">
-                            <div class="post-meta">
-                                <h1 class="article-title">Popular Science Articles & Blog Posts</h1>
-                                <p class="lead">
-                                    Translating complex nuclear physics and astrophysics research into accessible,
-                                    engaging content for diverse audiences.
-                                </p>
-                            </div>
-                            <div class="article-content">
-                                <div id="science-writing-content">
-                                    <p>Loading content...</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="box-shadow-full">
+                    <div class="title-box-2 text-center">
+                        <h5 class="title-left">Outreach</h5>
+                        <p class="subtitle-a">Translating nuclear physics and astrophysics research into accessible, engaging content for diverse audiences</p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="widget-sidebar sidebar-search">
-                            <h5 class="sidebar-title">Quick Navigation</h5>
-                            <div class="sidebar-content">
-                                <ul class="list-sidebar">
-                                    <li><a href="../index.html#outreach">← Back to Outreach</a></li>
-                                    <li><a href="PublicLectures.html">Public Lectures</a></li>
-                                    <li><a href="Mentorship.html">Student Mentorship</a></li>
-                                    <li><a href="OpenSource.html">Open Source Projects</a></li>
-                                </ul>
-                            </div>
-                        </div>
+                    <div id="research-topics-container">
+                        <p class="text-center text-muted py-5">Loading...</p>
                     </div>
                 </div>
             </div>
@@ -235,7 +213,8 @@
         <script src="../contactform/contactform.js"></script>
         <script src="../js/main.js"></script>
 
-        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="../lib/marked/marked.min.js"></script>
+        <script src="../js/load-topics.js"></script>
 
         <!-- Dark Mode Script -->
         <script>
@@ -259,59 +238,18 @@
                     localStorage.setItem('theme', 'light');
                 }
             });
-
-            // Load and render markdown content
-            fetch('markdown/science-writing.md')
-                .then(response => response.text())
-                .then(markdown => {
-                    // Configure marked options
-                    marked.setOptions({
-                        breaks: true,
-                        gfm: true,
-                        headerIds: true,
-                        mangle: false
-                    });
-
-                    // Render markdown to HTML
-                    const htmlContent = marked.parse(markdown);
-                    document.getElementById('science-writing-content').innerHTML = htmlContent;
-                })
-                .catch(error => {
-                    console.error('Error loading markdown:', error);
-                    document.getElementById('science-writing-content').innerHTML = `
-                    <h2>Popular Science Writing</h2>
-                    <p>Making cutting-edge research accessible to everyone. Create a file at <code>outreach/markdown/science-writing.md</code> to automatically load content.</p>
-                    
-                    <h3>Featured Articles</h3>
-                    <ul>
-                        <li><strong>"What Happens Inside a Neutron Star?"</strong> - Breaking down dense matter physics for general audiences</li>
-                        <li><strong>"The Computational Universe"</strong> - How computer simulations help us understand the cosmos</li>
-                        <li><strong>"Nuclear Physics in Everyday Life"</strong> - Applications of nuclear science in medicine and technology</li>
-                        <li><strong>"Supernovae: Stellar Explosions That Shape the Universe"</strong> - The life and death of massive stars</li>
-                    </ul>
-
-                    <h3>Blog Series</h3>
-                    <ul>
-                        <li><strong>"Physics Explained"</strong> - Monthly blog posts demystifying complex physics concepts</li>
-                        <li><strong>"Research Diaries"</strong> - Behind-the-scenes insights into the research process</li>
-                        <li><strong>"Computational Chronicles"</strong> - The role of computing in modern physics</li>
-                    </ul>
-
-                    <h3>Media Contributions</h3>
-                    <ul>
-                        <li>Science magazine guest articles</li>
-                        <li>University newsletter contributions</li>
-                        <li>Science festival blog posts</li>
-                        <li>Podcast episode scripts and talking points</li>
-                    </ul>
-
-                    <h3>Writing Philosophy</h3>
-                    <p>Science communication should be accurate, engaging, and accessible. The goal is to share the wonder of discovery while maintaining scientific rigor and inspiring curiosity about the natural world.</p>
-                `;
-                });
         </script>
 
-    <script src="../js/site-nav.js"></script>
+    <script>
+            loadTopics([{
+                id: 'science-writing',
+                title: 'Popular Science Articles & Blog Posts',
+                icon: 'ion-edit',
+                markdownFile: 'markdown/science-writing.md',
+                color: '#FF5722'
+            }]);
+        </script>
+        <script src="../js/site-nav.js"></script>
     </body>
 
 </html>

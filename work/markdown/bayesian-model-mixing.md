@@ -4,6 +4,8 @@
 
 Combining predictions from multiple theoretical models is often more reliable than trusting any single model, especially when each is only valid in a limited regime. My work develops open-source software for Bayesian model mixing and combination, letting theoretical predictions transition smoothly between models while propagating uncertainty.
 
+*Plot: two expansions of the same function, one valid at small coupling and one at large coupling, combined by model mixing. The example is from A. C. Semposki, R. J. Furnstahl and D. R. Phillips, "Interpolating between small- and large-g expansions using Bayesian model mixing", [Phys. Rev. C 106, 044002 (2022)](https://doi.org/10.1103/PhysRevC.106.044002), [arXiv:2206.04116](https://arxiv.org/abs/2206.04116).*
+
 ## Key Publications
 
 ### Beyond constant error: Heteroscedastic Bayesian model combination for modeling unmeasured nuclei

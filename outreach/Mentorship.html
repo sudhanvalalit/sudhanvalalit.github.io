@@ -174,37 +174,15 @@
             </div>
         </div>
 
-        <section class="blog-wrapper sect-pt4" id="blog">
+        <section class="sect-pt4 route">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="post-box">
-                            <div class="post-meta">
-                                <h1 class="article-title">Student Mentorship & Educational Programs</h1>
-                                <p class="lead">
-                                    Fostering the next generation of physicists through hands-on mentorship,
-                                    workshops, and research training programs.
-                                </p>
-                            </div>
-                            <div class="article-content">
-                                <div id="mentorship-content">
-                                    <p>Loading content...</p>
-                                </div>
-                            </div>
-                        </div>
+                <div class="box-shadow-full">
+                    <div class="title-box-2 text-center">
+                        <h5 class="title-left">Outreach</h5>
+                        <p class="subtitle-a">Fostering the next generation of physicists through hands-on mentorship, workshops, and research training programs</p>
                     </div>
-                    <div class="col-md-4">
-                        <div class="widget-sidebar sidebar-search">
-                            <h5 class="sidebar-title">Quick Navigation</h5>
-                            <div class="sidebar-content">
-                                <ul class="list-sidebar">
-                                    <li><a href="../index.html#outreach">← Back to Outreach</a></li>
-                                    <li><a href="PublicLectures.html">Public Lectures</a></li>
-                                    <li><a href="ScienceWriting.html">Science Writing</a></li>
-                                    <li><a href="OpenSource.html">Open Source Projects</a></li>
-                                </ul>
-                            </div>
-                        </div>
+                    <div id="research-topics-container">
+                        <p class="text-center text-muted py-5">Loading...</p>
                     </div>
                 </div>
             </div>
@@ -235,7 +213,8 @@
         <script src="../contactform/contactform.js"></script>
         <script src="../js/main.js"></script>
 
-        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+        <script src="../lib/marked/marked.min.js"></script>
+        <script src="../js/load-topics.js"></script>
 
         <!-- Dark Mode Script -->
         <script>
@@ -259,53 +238,18 @@
                     localStorage.setItem('theme', 'light');
                 }
             });
-
-            // Load and render markdown content
-            fetch('markdown/mentorship.md')
-                .then(response => response.text())
-                .then(markdown => {
-                    // Configure marked options
-                    marked.setOptions({
-                        breaks: true,
-                        gfm: true,
-                        headerIds: true,
-                        mangle: false
-                    });
-
-                    // Render markdown to HTML
-                    const htmlContent = marked.parse(markdown);
-                    document.getElementById('mentorship-content').innerHTML = htmlContent;
-                })
-                .catch(error => {
-                    console.error('Error loading markdown:', error);
-                    document.getElementById('mentorship-content').innerHTML = `
-                    <h2>Mentorship Programs</h2>
-                    <p>Dedicated to nurturing young talent in physics and computational sciences. Create a file at <code>outreach/markdown/mentorship.md</code> to automatically load content.</p>
-                    
-                    <h3>Research Mentorship</h3>
-                    <ul>
-                        <li><strong>Undergraduate Research Projects</strong> - Guiding students through independent research</li>
-                        <li><strong>Graduate Student Supervision</strong> - PhD and Master's thesis supervision</li>
-                    </ul>
-
-                    <h3>Educational Workshops</h3>
-                    <ul>
-                        <li><strong>"Introduction to Computational Physics"</strong> - Python programming for physics</li>
-                        <li><strong>"Data Analysis in Nuclear Physics"</strong> - Statistical methods and uncertainty quantification</li>
-                        <li><strong>"Research Skills Development"</strong> - Scientific writing and presentation skills</li>
-                        <li><strong>"Version Control for Scientists"</strong> - Git and collaborative research tools</li>
-                    </ul>
-
-                    <h3>Student Success Stories</h3>
-                    <p>Highlighting achievements of mentored students and their career progress in academia and industry.</p>
-
-                    <h3>Apply for Mentorship</h3>
-                    <p>Interested students can reach out to discuss research opportunities and mentorship programs.</p>
-                `;
-                });
         </script>
 
-    <script src="../js/site-nav.js"></script>
+    <script>
+            loadTopics([{
+                id: 'mentorship',
+                title: 'Student Mentorship & Educational Programs',
+                icon: 'ion-university',
+                markdownFile: 'markdown/mentorship.md',
+                color: '#4CAF50'
+            }]);
+        </script>
+        <script src="../js/site-nav.js"></script>
     </body>
 
 </html>

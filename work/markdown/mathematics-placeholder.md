@@ -1,6 +1,6 @@
 # Mathematics
 
-![Mathematics](../img/overlay-bg.jpg)
+![Fourier series approaching a square wave](../img/topics/mathematics.png)
 
 I have tutored mathematics and statistics one-to-one, and assisted with graduate mathematical methods.
 
